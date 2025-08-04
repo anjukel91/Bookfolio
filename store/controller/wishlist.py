@@ -15,43 +15,7 @@ def index(request):
     return render(request,"store/wishlist.html",context)
 
 
-# def addtowishlist(request):
-#     if request.method == "POST":
-#         if request.user.is_authenticated:
-#             prod_id = int(request.POST.get('product_id'))
-#             product_check =Product.objects.get(id=prod_id)
-#             if(product_check):
-#                 if(Wishlist.objects.filter(user=request.user,product_id=prod_id)):
-#                     return JsonResponse({'status':'Product Already in Wishlist'})
-#                 else:
-#                     Wishlist.objects.create(user=request.user,product_id=prod_id)
-#                     return JsonResponse({'status':'Product added to wishlist'})
-#             else:
-#                 return JsonResponse({'status':'No such product found!'})
-#         else:
-#             return JsonResponse({'status':'Login to continue'})
-#     return redirect('/')
 
-# def addtowishlist(request, cate_slug, prod_slug):
-#     if request.method == "POST":
-#         if request.user.is_authenticated:
-#             try:
-#                 prod_id = int(request.POST.get('product_id'))
-#                 product_check = Product.objects.get(id=prod_id, category__slug=cate_slug, slug=prod_slug)
-#
-#                 if Wishlist.objects.filter(user=request.user, product_id=prod_id).exists():
-#                     return JsonResponse({'status': 'Product Already in Wishlist'})
-#                 else:
-#                     Wishlist.objects.create(user=request.user, product_id=prod_id)
-#                     return JsonResponse({'status': 'Product added to wishlist'})
-#
-#             except Product.DoesNotExist:
-#                 return JsonResponse({'status': 'No such product found!'})
-#             except ValueError:
-#                 return JsonResponse({'status': 'Invalid product ID'})
-#         else:
-#             return JsonResponse({'status': 'Login to continue'})
-#     return redirect('/')
 def addtowishlist(request):
     if request.method == 'POST':
 
@@ -75,24 +39,6 @@ def addtowishlist(request):
             return JsonResponse({'status': 'Login to continue..'})
     return redirect('/')
 
-# def addtowishlist(request):
-#     if request.method=='POST':
-#         if request.user.is_authenticated:
-#             prod_id=int(request.POST.get('product_id'))
-#             product_check=Product.objects.get(id=prod_id)
-#             if product_check:
-#                 if (Wishlist.objects.filter(user=request.user,product_id=prod_id)):
-#                     return JsonResponse({'status':'product already in wishlist'})
-#                 else:
-#
-#                         Wishlist.objects.create(user=request.user,product_id=prod_id)
-#                         return JsonResponse({'status':'product added successfully'})
-#
-#             else:
-#                 return JsonResponse({'status':'No such products found'})
-#         else:
-#             return JsonResponse({'status':'Login to continue..'})
-#     return redirect('/')
 
 
 
